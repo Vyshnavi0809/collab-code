@@ -14,7 +14,7 @@ mongoose
 const app = express();
 app.use(cors());
 app.use(express.json());
-
+app.use("/api/auth", require("./routes/auth"));
 app.get("/", (req, res) => res.send("Server running"));
 app.get("/health", (req, res) => {
   const states = ["disconnected", "connected", "connecting", "disconnecting"];
